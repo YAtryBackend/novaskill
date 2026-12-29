@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaSkill — Обзор продаж</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36'%3E%3Cpath fill='%233059ff' d='M0 33 9 5Q10 2 14 2H21L11 33ZM15 15 21 2 29 20 24 33ZM24 33 34 2H42L33 30Q32 33 29 33Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M0 33 9 5Q10 2 14 2H21L11 33ZM15 15 21 2 29 20 24 33ZM24 33 34 2H42L33 30Q32 33 29 33Z"/></svg>NovaSkill</div>
+  <nav aria-label="Разделы отчёта">
+    <a href="#overview" aria-current="location">Обзор</a><a href="#funnel">Воронка</a><a href="#team">Команда</a><a href="#staff">Расчёт штата</a>
+  </nav>
+  <div class="period"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>Июнь — август 2026</div>
+</div></header>
+<main id="overview" class="wrap">
+  <div class="lead">
+    <div>
+    <h1>Аналитика продаж</h1>
+    <p><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></svg>Начните переход на свой отдел с вечерней смены</p></div>
+    <a class="primary" href="#advice">Показать рекомендацию <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <div class="hero">
+    <section class="flow cut">
+      <svg class="surface" aria-hidden="true"><path fill="white"/></svg>
+      <h2>Поток обращений</h2>
+      <div class="tabs months" role="group" aria-label="Выберите месяц"></div>
+      <div class="values" aria-live="polite">
+        <div><div class="label"><i></i>Тёплые контакты</div><strong id="warm"></strong><small id="warmChange"></small></div>
+        <div><div class="label"><i class="hot"></i>Горячие заявки</div><strong id="hot"></strong><small id="hotChange"></small></div>
+      </div>
+      <div class="subline">В среднем за день <span id="basis"></span></div>
+      <div id="chart" role="group" aria-label="Среднее за день по месяцам"></div>
+    </section>
+    <section class="peak cut">
+      <svg class="surface" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2=".95" y2="1"><stop stop-color="var(--bright)"/><stop offset="1" stop-color="var(--deep)"/></linearGradient></defs><path fill="url(#sky)"/></svg>
+      <h2>Вечерний пик</h2>
+      <a class="expand" href="#launch" aria-label="Подробнее о пиковой нагрузке" title="Подробнее о пиковой нагрузке"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <div class="dial"><svg viewBox="0 0 320 320" id="clock" role="img" aria-label="24 часа. Выделен интервал с 18:30 до 22:30"></svg><div><b>64<span>%</span></b>контактов</div></div>
+      <div class="time">18:30 — 22:30</div><p>За 4 часа приходит почти две трети<br>всех новых контактов.</p>
+    </section>
+  </div>
+  <section class="speed" aria-labelledby="response">
+    <div><h2 id="response">Скорость ответа</h2><p>Команда подрядчика</p></div>
+    <div class="median"><b>8 <em>ч</em> 40 <em>мин</em></b><p>Медиана первого касания</p></div>
+    <div><b>6%</b><p>Ответ за 15 минут</p><div class="meter" style="--amount:6%"></div></div>
+    <div><b>34%</b><p>За 3 рабочих часа</p><div class="meter" style="--amount:34%"></div></div>
+    <div><b>65% <em class="messages">сообщений</em></b><p>Сначала только автоответ</p><div class="meter auto" style="--amount:65%"></div></div>
+  </section>
+  <section id="funnel" class="cut block">
+    <svg class="surface" aria-hidden="true"><path fill="white"/></svg>
+    <h2>Воронка продаж</h2>
+    <div class="tabs" role="group" aria-label="Тип обращения"><button>Тёплые контакты</button><button>Горячие заявки</button></div>
+    <div class="funnelLayout">
+      <div class="conversion">
+        <p>Полная оплата за 14 дней</p>
+        <div class="ratio" aria-live="polite"><b id="rate"></b> из 100</div>
+        <p>Горячие заявки доходят до полной оплаты <b>в 6,1 раза чаще</b>, чем тёплые контакты. Их стоит брать в работу первыми.</p>
+      </div>
+      <div class="river">
+        <div class="stages" aria-live="polite">
+          <div><b>100</b><span id="incoming">На входе</span></div>
+          <div><b></b>Начали<br>диалог</div>
+          <div><b></b>Заказ или<br>взнос</div>
+          <div><b></b>Полная<br>оплата</div>
+        </div>
+        <div class="transitions" role="group" aria-label="Конверсия между этапами">
+        <svg id="ribbon" viewBox="0 0 600 154" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="tint"><stop stop-color="currentColor" stop-opacity=".36"/><stop offset="1" stop-color="currentColor" stop-opacity=".12"/></linearGradient></defs>
+          <path fill="url(#tint)"/>
+          <g fill="currentColor"><rect/><rect/><rect/><rect/></g>
+        </svg>
+        <div class="segments">
+          <button><span></span></button>
+          <button><span></span></button>
+          <button><span></span></button>
+        </div>
+        <div class="stepInfo" hidden><b></b><div></div><div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="team" class="pair block">
+    <section class="panel">
+      <h2>Команда подрядчика</h2>
+      <div class="staffNumbers"><div><strong>12</strong>менеджеров в штате</div><div><strong>9,2</strong>в среднем в смене</div></div>
+      <h3>За день на одного менеджера</h3>
+      <dl>
+        <div><dt>Попыток звонка</dt><dd>96</dd></div>
+        <div><dt>Сообщений</dt><dd>118</dd></div>
+        <div><dt>На телефоне, включая гудки</dt><dd>128 мин</dd></div>
+        <div><dt>Зафиксированная активность</dt><dd>6,2 ч</dd></div>
+      </dl>
+      <p class="teamNote">В смене в среднем <b>9,2 менеджера</b> при расчётном минимуме 7. При этом медиана первого касания — 8 ч 40 мин. Проверьте вечернее расписание и приоритет горячих заявок.</p>
+    </section>
+    <section id="launch" class="panel">
+      <h2>Нагрузка в дни запуска</h2>
+      <p>Новые контакты за день</p>
+      <div class="peakBars">
+        <div>Среднее за август <b>176</b></div>
+        <div>В среднем на запуске <b>420</b></div>
+        <div>Максимум за день <b>690</b></div>
+      </div>
+      <p>В пике за день приходит до <b>86 горячих заявок</b> — в <b id="hotPeak"></b> раза больше среднего за август (18). Пик обычно длится <b>два дня</b>. На это время стоит сохранить поддержку подрядчика.</p>
+    </section>
+  </div>
+
+  <section id="staff" class="block cut">
+    <svg class="surface" aria-hidden="true"><path fill="white"/></svg>
+    <h2>Расчёт штата</h2>
+    <div class="tabs" role="group" aria-label="График менеджера"><button>График 5/2</button><button>График 6/1</button></div>
+    <div class="calculator">
+      <div>
+        <div class="rangeLabel"><label for="amount">Менеджеров в смене</label>
+          <div><button id="minus" aria-label="Убрать одного менеджера">−</button><output for="amount" id="count"></output><button id="plus" aria-label="Добавить одного менеджера">+</button></div>
+        </div>
+        <input id="amount" type="range" min="3" max="15" value="7">
+        <div class="ticks" aria-hidden="true"><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span></div>
+        <div class="load"><div><b id="hours"></b><p>На человека</p></div><div><b id="usage"></b><p>Загрузка смены</p></div><span id="state" role="status"></span></div>
+        <p id="capacity" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <div class="estimate">
+        <div class="total"><p>Штат с резервом</p><button id="reset">Сбросить</button></div>
+        <div aria-live="polite" aria-atomic="true"><strong id="headcount"></strong> <span id="unit"></span></div>
+        <div id="people" aria-hidden="true"></div>
+        <div class="legend"><span><i></i>Базовый штат <b id="base"></b></span><span><i></i>Резерв <b id="reserve"></b></span></div>
+        <div class="rangeLabel reserveControl">
+          <span>Резерв штата</span>
+          <div>
+            <button id="lessReserve" aria-label="Уменьшить резерв на 5 процентных пунктов">−</button>
+            <output id="reserveRate" aria-label="Резерв в процентах"></output>
+            <button id="moreReserve" aria-label="Увеличить резерв на 5 процентных пунктов">+</button>
+          </div>
+        </div>
+        <p id="rounding"></p>
+      </div>
+    </div>
+    <details><summary>Как рассчитан штат</summary>
+      <p>Для обычного дня нужно 48 часов полезной работы. Один менеджер даёт 7 часов за смену. Делим 48 на 7 и округляем вверх. Минимум — 7 человек в смене. Меньше означает дефицит, больше — резерв.</p>
+      <p id="math"></p>
+      <p>Резерв на отпуска, болезни и пики считают от базового штата. По умолчанию заложено 20%. Это допущение не гарантирует покрытие дней запуска. Модель относится к текущему потоку и не зависит от месяца, выбранного в обзоре.</p>
+    </details>
+  </section>
+
+  <section id="advice" class="cut block">
+    <svg class="surface" aria-hidden="true"><path fill="#073d40"/></svg>
+    <a class="expand" href="#overview" aria-label="Вернуться к обзору" title="Вернуться к обзору"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    <div class="verdict">
+      <div><p>Рекомендация</p><h2>Начните с собственной вечерней смены</h2></div>
+      <p>За четыре вечерних часа приходит 64% контактов. По всему потоку лишь 6% получают ответ за 15 минут. Проверьте, ускорит ли своя смена обработку заявок.</p>
+    </div>
+    <ol>
+      <li><h3>Запустить пилот</h3>Передайте своей команде горячие заявки с 18:30 до 22:30. Оставьте часть сопоставимых заявок подрядчику для сравнения.</li>
+      <li><h3>Сравнить результаты</h3>В обеих группах сравните долю ответов за 15 минут, долю полных оплат за 14 дней и стоимость обработки одной заявки.</li>
+      <li><h3>Решить, расширять ли отдел</h3>Если команда отвечает быстрее, а конверсия и затраты не хуже, переходите поэтапно. При 7 менеджерах в смене и графике 5/2 нужен штат из 10 человек. Резерв 20% добавит ещё двоих.</li>
+    </ol>
+    <a href="#staff">Проверить расчёт штата ↑</a>
+  </section>
+</main>
+<script src="app.js"></script>
+</body></html>
